@@ -11,7 +11,7 @@ See the later discussion in the section Other Considerations.
 
 Because the NYU PDS deployment simultaneously supports authentication against a central NYU authentication service (the Shibboleth IdP) and
 against "local" methods including Aleph and The New School LDAP from a single view or page and does not use a standard PDS flow,
-and because of the requirement to change the current user experience as little as possible,
+and because of the requirement to change the legacy user experience as little as possible,
 one cannot simply follow the instructions for Shibboleth integration provided in the PDS Guide from Ex Libris.
 
 Rather some level of customization to support both authentication flows is necessary.
