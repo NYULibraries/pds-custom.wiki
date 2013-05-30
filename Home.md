@@ -1,5 +1,5 @@
 # NYU PDS Perl Modules Wiki
-The NYU PDS Perl Modules aim to integrate a [custom Shibboleth flow into PDS](/wiki/Shibboleth-Integration).
+The NYU PDS Perl Modules aim to integrate a [custom Shibboleth flow into PDS](wiki/Shibboleth-Integration).
 We use in a modular MVC approach that borrows liberally from the Ruby on Rails paradigm.
 
 ## Models
