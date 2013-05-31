@@ -1,5 +1,5 @@
-# NYU::Libraries::Shibboleth::SessionsController
-A controller for managing the creation and retrieval of Shibboleth sessions
+# NYU::Libraries::PDS::Controllers::NyuShibbolethPatronsController
+A controller for managing the creation and retrieval of Shibboleth patrons
 
 ## Attributes
 ### mode

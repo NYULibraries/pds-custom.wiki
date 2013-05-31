@@ -1,4 +1,4 @@
-# NYU::Libraries::Shibboleth::Session
+# NYU::Libraries::PDS::Models::NyuShibbolethPatron
 A model for storing data from the Apache environment related to the current user's Shibboleth session.
 
 ## Attributes

@@ -1,4 +1,4 @@
-# NYU::Libraries::PDS::SessionAuthorizer
+# NYU::Libraries::PDS::Authorizers::SessionAuthorizer
 An authorizer for authorizing PDS sessions in the SessionsController
 
 ## Attributes
