@@ -1,5 +1,12 @@
-# NYU Shibboleth Integration
+We've implemented a custom NYU Shibboleth integration for our needs.
 
+## Authentication
+
+## Authorization
+We need a valid Aleph user for authorization.
+
+
+---
 Detailed below is the approach to integrating NYU's PDS implementation with the central NYU Shibboleth IdP infrastructure.
 The approach includes deployment and configuration of a Shibboleth Native Apache Service Provider (SP) on the host that
 serves the PDS application.
@@ -32,7 +39,6 @@ Single Sign-On is configured in the given institute's `conf_table/tab_service` c
 
     [LOAD_SSO]
     program=nyu_sso.pl
-    params=nyu.conf
     [END]
 
 so that the program loaded and run by PDS as part of the `sso` function is `nyu_sso`.
