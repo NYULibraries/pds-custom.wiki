@@ -1,4 +1,4 @@
-# Shibboleth Integration
+# NYU Shibboleth Integration
 
 Detailed below is the approach to integrating NYU's PDS implementation with the central NYU Shibboleth IdP infrastructure.
 The approach includes deployment and configuration of a Shibboleth Native Apache Service Provider (SP) on the host that
