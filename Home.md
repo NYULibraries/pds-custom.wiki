@@ -4,26 +4,23 @@ We use in a modular MVC approach that borrows liberally from the Ruby on Rails p
 
 For a (NYU centric) PDS overview, check out [this other wiki](/NYULibraries/pds/wiki).
 
-## NYU Configuration
-The NYU configuration is mostly specified in in a config file in the main PDS repository
-[nyu.conf](/NYULibraries/pds/tree/master/config/pds/nyu.conf).
+## Custom Integrations
+We have implemented several custom integrations into PDS which override default PDS mechanisms
+to provide our desired functionality.
 
-There is a [convenience method](/NYULibraries/pds-custom/blob/master/lib/NYU/Libraries/Util.pm#L20)
-in the NYU PDS Perl Modules' `NYU::Libraries:Util` for parsing this file to a configuration hash.
+### NYU Shibboleth Integration
+We integrate a [custom NYU Shibboleth authentication/authorization flow](wiki/NYU-Shibboleth-Integration) into PDS.
 
-## NYU Shibboleth Integration
-We integrate a [custom NYU Shibboleth authentication/authorization flow](wiki/Shibboleth-Integration) into PDS.
-
-## Aleph Integration
+### Aleph Integration
 We incorporate a [custom Aleph authentication mechanism](wiki/Aleph-Integration) into PDS.
 
-## The New School LDAP Integration
-We incorporate a [custom New School authentication mechanism](wiki/NS-LDAP-Integration) into PDS.
+### The New School LDAP Integration
+We incorporate a [custom New School authentication mechanism](wiki/New-School-LDAP-Integration) into PDS.
 
-## EZproxy Integration
+### EZproxy Integration
 We incorporate [EZproxy authorization](wiki/EZproxy-Integration) into PDS.
 
-## EZBorrow Integration
+### EZBorrow Integration
 We incorporate [EZBorrow authorization](wiki/EZBorrow-Integration) into PDS.
 
 ## MVC
@@ -60,3 +57,11 @@ a particular user should be redirected and/or which forms to render.
 2. [NYU::Libraries::PDS::IdentitiesControllers::NyuShibbolethController](/NYULibraries/pds-custom/blob/master/lib/NYU/Libraries/PDS/IdentitiesControllers/NyuShibbolethIdentitiesController.pm)
 3. [NYU::Libraries::PDS::IdentitiesControllers::AlephController](/NYULibraries/pds-custom/blob/master/lib/NYU/Libraries/PDS/IdentitiesControllers/AlephIdentitiesController.pm)
 4. [NYU::Libraries::PDS::IdentitiesControllers::NsLdapController](/NYULibraries/pds-custom/blob/master/lib/NYU/Libraries/PDS/IdentitiesControllers/NsLdapIdentitiesController.pm)
+
+## Custom Configuration for NYU
+The NYU configuration is mostly specified in in a config file in the main PDS repository
+[nyu.conf](/NYULibraries/pds/tree/master/config/pds/nyu.conf).
+
+There is a [convenience method](/NYULibraries/pds-custom/blob/master/lib/NYU/Libraries/Util.pm#L39)
+in the NYU PDS Perl Modules' `NYU::Libraries:Util` for parsing this file to a configuration hash.
+
