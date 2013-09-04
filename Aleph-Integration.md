@@ -5,11 +5,12 @@ by calling applications to make authorization decisions.
 ## Authentication
 For authentication, we make a BorAuth X-Service call.
 
-- _BorAuth X-Service Call_
-  This X-Service takes a user ID (in our case the "N" number) and verification
+- _Bor Auth X-Service Call_
+  The Bor Auth X-Service takes a user ID (in our case the "N" number) and verification
   password and provides an error message if the verification is incorrect.
 
-  We also grab the attributes from the BorAuth X-Service call.
+  We also grab the attributes from the Bor Auth X-Service call, 
+  specifying the Bobst sublibrary. This is preferable to a Bor Info X-Service call.
 
 ## Attributes
 To get the Aleph attributes that enable calling systems to make authorization
@@ -26,13 +27,15 @@ file, a call the BorInfo X-Service
 
   The flat file is built every 3 hours starting at midnight.
 
-- _BorInfo X-Service Call_
+- _Bor Info X-Service Call_
 
-  In the absence of a hit in the flat file, we make a call to the BorInfo X-Service to retrieve
+  In the absence of a hit in the flat file, we make a call to the Bor Info X-Service to retrieve
   the Aleph attributes.
 
-  __DANGER, DANGER__: A big __gotcha__ regarding the BorInfo X-Service call is that this Aleph API
+## DANGER, DANGER
+  A big __gotcha__ regarding the BorInfo X-Service call is that this Aleph API
   doesn't allow for the specification of sublibrary.
   What this means is that in the rare case that the user isn't in the flat file,
   permissions for ILL will most likely be incorrect. This is because, in our implementation
-  ILL permissions are stored in the BOBST sublibrary but the BorInfo X-Service doesn't let us 
+  ILL permissions are stored in the BOBST sublibrary but the BorInfo X-Service doesn't let us
+  use BOBST, but forces us to use NYU50.  These are the joys of Aleph.
