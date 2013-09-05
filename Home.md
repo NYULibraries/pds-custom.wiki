@@ -24,6 +24,8 @@ For a (NYU centric) PDS overview, check out [this other wiki](/NYULibraries/pds/
 We've provided some [slightly technical notes on our PDS MVC setup](wiki/MVC) and some
 [notes on how we configure PDS](wiki/Configuration) in our implementation.
 
+We've provided some additional documentation on a PDS [[Session]] and [[Logout]].
+
 ## A Note on Identities
 An identity is a set of attributes for a user from a given source.
 Identity attributes are used to make authorization decisions by calling systems.
