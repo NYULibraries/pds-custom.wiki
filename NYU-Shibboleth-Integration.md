@@ -17,7 +17,7 @@ The following attributes are collected from NYU's Shibboleth:
 - aleph_identifier ("N" number)
 - entitlements
 
----
+<!-- ---
 Detailed below is the approach to integrating NYU's PDS implementation with the central NYU Shibboleth IdP infrastructure.
 The approach includes deployment and configuration of a Shibboleth Native Apache Service Provider (SP) on the host that
 serves the PDS application.
@@ -181,4 +181,4 @@ to implement a "sticky" session with the PDS server and its accompanying Shibbol
 The Shibboleth SP itself does not provide any mechanism for clustering or high availability,
 though other deployment topologies and approaches are possible that assist with an application HA configuration.
 By far the simplest approach will be to rely on the load balancer providing sticky sessions with a lifetime long enough to complete
-the SAML authentication flow and then rely on the PDS internal SSO mechanism.
+the SAML authentication flow and then rely on the PDS internal SSO mechanism. -->
