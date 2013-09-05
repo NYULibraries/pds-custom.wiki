@@ -5,11 +5,11 @@ We use in a modular MVC approach that borrows liberally from the Ruby on Rails p
 The integrations present in our customizations are as follows:
 
 - NYU community members are generally stored in NYU's LDAP directory and
-  accessed via the [NYU Shibboleth Integration](wiki/NYU-Shibboleth-Integration)
+  accessed via the [[NYU Shibboleth Integration]]
 - New School users are generally stored in the New School LDAP directory and
-  accessed via the [New School LDAP Integration](wiki/New-School-LDAP-Integration)
+  accessed via the [[New School LDAP Integration]]
 - All Libraries community members are stored in Aleph and 
-  accessed via the [Aleph Integration](wiki/Aleph-Integration)
+  accessed via the [[Aleph Integration]]
 
 Additionally, we've integrated authentication and authorization for two other systems
 into our PDS implementation
