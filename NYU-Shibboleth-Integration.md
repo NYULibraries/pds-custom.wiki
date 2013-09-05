@@ -1,10 +1,21 @@
 We've implemented a custom NYU Shibboleth integration for our needs.
 
 ## Authentication
+In the absence of a Shibboleth SP session, the Shibboleth controller passively checks the 
+Shibboleth IdP for a session. The target URL is stored in cookie while the IdP check is happening.
+If the session is not there and the user is trying to login, they are presented with a login screen,
+otherwise they are redirected to whence they came.
 
-## Authorization
-We need a valid Aleph user for authorization.
+## Authorization Attributes
+The following attributes are collected from NYU's Shibboleth:
 
+- email
+- givenname
+- common name
+- surname
+- uid (NetId)
+- aleph_identifier ("N" number)
+- entitlements
 
 ---
 Detailed below is the approach to integrating NYU's PDS implementation with the central NYU Shibboleth IdP infrastructure.

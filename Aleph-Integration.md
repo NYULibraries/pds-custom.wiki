@@ -12,10 +12,34 @@ For authentication, we make a BorAuth X-Service call.
   We also grab the attributes from the Bor Auth X-Service call, 
   specifying the Bobst sublibrary. This is preferable to a Bor Info X-Service call.
 
-## Attributes
+## Authorization Attributes
+The following attributes are collected from Aleph:
+
+- id ("N" number)
+- email
+- givenname
+- common name
+- surname
+- name
+- bor name
+- verification
+- barcode
+- expiry date
+- bor status
+- bor type
+- ILL permission
+- college code
+- college name
+- dept code
+- dept name
+- major code
+- major
+- ILL library
+- PLIF status (from the overridden birthplace)
+
 To get the Aleph attributes that enable calling systems to make authorization
 decisions, we use two methods: a flat file lookup and, failing a hit in the flat
-file, a call the BorInfo X-Service
+file, a call the BorInfo X-Service.
 
 - _Flat File Lookup_
   
@@ -33,9 +57,14 @@ file, a call the BorInfo X-Service
   the Aleph attributes.
 
 ## DANGER, DANGER
-  A big __gotcha__ regarding the BorInfo X-Service call is that this Aleph API
-  doesn't allow for the specification of sublibrary.
-  What this means is that in the rare case that the user isn't in the flat file,
-  permissions for ILL will most likely be incorrect. This is because, in our implementation
-  ILL permissions are stored in the BOBST sublibrary but the BorInfo X-Service doesn't let us
-  use BOBST, but forces us to use NYU50.  These are the joys of Aleph.
+  A big __gotcha__ regarding the BorInfo X-Service call is that it doesn't allow
+  for the specification of sublibrary.
+  This means that in the rare case that the user isn't in the flat file,
+  permissions for ILL will most likely be incorrect, since in our Aleph
+  implementation ILL permissions are stored in the BOBST sublibrary but the 
+  BorInfo X-Service forces us to use NYU50.
+
+  In most cases, this bug has minimal impact on users since the flat file is 
+  updated every 3 hours, but it does pose a problem for ILL testing.
+
+  These are the joys of Aleph.

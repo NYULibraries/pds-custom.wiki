@@ -1,67 +1,38 @@
-# NYU PDS Custom Modules Wiki
-The NYU PDS Custom Modules aim to integrate NYU authentication mechanisms into PDS.
+The NYU Libraries community is made up of different users stored in different systems.
+Our PDS customization aims to integrate the authentication mechanisms used in our community into PDS.
 We use in a modular MVC approach that borrows liberally from the Ruby on Rails paradigm.
+
+The integrations present in our customizations are as follows:
+
+- NYU community members are generally stored in NYU's LDAP directory and
+  accessed via the [NYU Shibboleth Integration](wiki/NYU-Shibboleth-Integration)
+- New School users are generally stored in the New School LDAP directory and
+  accessed via the [New School LDAP Integration](wiki/New-School-LDAP-Integration)
+- All Libraries community members are stored in Aleph and 
+  accessed via the [Aleph Integration](wiki/Aleph-Integration)
+
+Additionally, we've integrated authentication and authorization for two other systems
+into our PDS implementation
+
+- EZproxy is a system that allows remote users to authenticate into IP based vendor systems.
+  We've [integrated EZproxy authentication and authorization into our PDS implementation](wiki/EZproxy-Integration)
+- EZBorrow is a service that allows our users to find and get holdings in other libraries.
+  We've [integrated EZBorrow authentication and authorization into our PDS implementation](wiki/EZBorrow-Integration)
 
 For a (NYU centric) PDS overview, check out [this other wiki](/NYULibraries/pds/wiki).
 
-## Custom Integrations
-We have implemented several custom integrations into PDS which override default PDS mechanisms
-to provide our desired functionality.
+We've provided some [slightly technical notes on our PDS MVC setup](wiki/MVC) and some
+[notes on how we configure PDS](wiki/Configuration) in our implementation.
 
-### NYU Shibboleth Integration
-We integrate a [custom NYU Shibboleth authentication/authorization flow](wiki/NYU-Shibboleth-Integration) into PDS.
+## A Note on Identities
+An identity is a set of attributes for a user from a given source.
+Identity attributes are used to make authorization decisions by calling systems.
 
-### Aleph Integration
-We incorporate a [custom Aleph authentication mechanism](wiki/Aleph-Integration) into PDS.
+In our PDS customization, identities play a central role in the authorization
+process. Users can have multiple identities, e.g. an NYU user has a 
+Shibboleth identity and an Aleph identities.
 
-### The New School LDAP Integration
-We incorporate a [custom New School authentication mechanism](wiki/New-School-LDAP-Integration) into PDS.
-
-### EZproxy Integration
-We incorporate [EZproxy authorization](wiki/EZproxy-Integration) into PDS.
-
-### EZBorrow Integration
-We incorporate [EZBorrow authorization](wiki/EZBorrow-Integration) into PDS.
-
-## MVC
-Out of the box, PDS is decidedly **NOT** MVC.
-We tried to make it a bit more manageable 
-
-### Models
-Our models serve as data abstractions for the sessions and identities.
-Identities include NYU Shibboleth, New School LDAP and Aleph.
-
-1. [NYU::Libraries::PDS::Session](/NYULibraries/pds-custom/blob/master/lib/NYU/Libraries/PDS/Session.pm)
-2. [NYU::Libraries::PDS::Identities::NyuShibboleth](/NYULibraries/pds-custom/blob/master/lib/NYU/Libraries/PDS/Identities/NyuShibboleth.pm)
-3. [NYU::Libraries::PDS::Identities::Aleph](/NYULibraries/pds-custom/blob/master/lib/NYU/Libraries/PDS/Identities/Aleph.pm)
-4. [NYU::Libraries::PDS::Identities::NsLdap](/NYULibraries/pds-custom/blob/master/lib/NYU/Libraries/PDS/Identities/NsLdap.pm)
-
-### Views
-We made PDS a [Compass project](http://compass-style.org/), 
-leverage the [NYU Libraries shared assets](/NYULibraries/nyulibraries_assets), 
-template using [{{mustache}}](http://mustache.github.io/), script with [CoffeeScript](http://coffeescript.org/),
-and bind it all together with [barnabyalter's glue gem](/barnabyalter/microservice_precompiler).
-
-We're pretty psyched about how this all works. Some relevant code:
-
-1. [Views](/NYULibraries/pds-custom/blob/master/lib/NYU/Libraries/PDS/Views)
-2. [Mustache Templates](/NYULibraries/pds-custom/blob/master/templates)
-3. [Assets](/NYULibraries/pds-custom/blob/master/assets)
-3. [Compilation](/NYULibraries/pds-custom/blob/master/config/compile.rb)
-
-### Controllers
-Our controllers handle much of the decision making and routing, determining where 
-a particular user should be redirected and/or which forms to render.
-
-1. [NYU::Libraries::PDS::SessionsController](/NYULibraries/pds-custom/blob/master/lib/NYU/Libraries/PDS/SessionsController.pm)
-2. [NYU::Libraries::PDS::IdentitiesControllers::NyuShibbolethController](/NYULibraries/pds-custom/blob/master/lib/NYU/Libraries/PDS/IdentitiesControllers/NyuShibbolethIdentitiesController.pm)
-3. [NYU::Libraries::PDS::IdentitiesControllers::AlephController](/NYULibraries/pds-custom/blob/master/lib/NYU/Libraries/PDS/IdentitiesControllers/AlephIdentitiesController.pm)
-4. [NYU::Libraries::PDS::IdentitiesControllers::NsLdapController](/NYULibraries/pds-custom/blob/master/lib/NYU/Libraries/PDS/IdentitiesControllers/NsLdapIdentitiesController.pm)
-
-## Custom Configuration for NYU
-The NYU configuration is mostly specified in in a config file in the main PDS repository
-[nyu.conf](/NYULibraries/pds/tree/master/config/pds/nyu.conf).
-
-There is a [convenience method](/NYULibraries/pds-custom/blob/master/lib/NYU/Libraries/Util.pm#L39)
-in the NYU PDS Perl Modules' `NYU::Libraries:Util` for parsing this file to a configuration hash.
-
+__Due to the limitation of Aleph, all users must have an Aleph identity.__
+If the user doesn't have an Aleph identity (i.e. isn't in Aleph), we send her to a 
+[page](http://library.nyu.edu/errors/login-library-nyu-edu/unauthorized.html)
+explaining that she should probably contact an actual human.
