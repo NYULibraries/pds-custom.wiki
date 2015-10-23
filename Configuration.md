@@ -14,6 +14,4 @@ We've updated the Apache config for our needs, specifically logout, EZproxy and 
 The relevant files are in `[httpd](/NYULibraries/pds/tree/master/config/httpd)` directory.
 
 ## Shibboleth
-We access the [NYU single sign-on environment via Shibboleth](wiki/NYU-Shibboleth-Integration).
-The Shibboleth configuration for this implementation is specified in the 
-`[shibboleth](/NYULibraries/pds/tree/master/config/shibboleth)` directory.
+We no longer integrate PDS with Shibboleth directly, only though [NYULibraries Login](https://github.com/nyulibraries/login).

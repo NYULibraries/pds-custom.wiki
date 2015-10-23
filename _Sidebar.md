@@ -1,7 +1,7 @@
-Custom Integrations
-
-- [[NYU Shibboleth Integration]]
-- [[New School LDAP Integration]]
-- [[Aleph Integration]]
-- [[EZproxy Integration]]
-- [[EZBorrow Integration]]
+- [[Home]]
+- [[Configuration]]
+- [[Architecture]]
+- Custom Integrations
+ - [[NYU Libraries Login integration]]
+ - [[EZproxy Integration]]
+ - [[EZBorrow Integration]]

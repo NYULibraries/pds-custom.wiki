@@ -9,7 +9,7 @@ For authentication, we make a BorAuth X-Service call.
   The Bor Auth X-Service takes a user ID (in our case the "N" number) and verification
   password and provides an error message if the verification is incorrect.
 
-  We also grab the attributes from the Bor Auth X-Service call, 
+  We also grab the attributes from the Bor Auth X-Service call,
   specifying the Bobst sublibrary. This is preferable to a Bor Info X-Service call.
 
 ## Authorization Attributes
@@ -42,8 +42,8 @@ decisions, we use two methods: a flat file lookup and, failing a hit in the flat
 file, a call the BorInfo X-Service.
 
 - _Flat File Lookup_
-  
-  In order to save an HTTP call, we first try to load the user from a tab 
+
+  In order to save an HTTP call, we first try to load the user from a tab
   delimited file built thrice daily on the PDS servers.
   Currently this file is only built from Aleph production data, but we hope to
   one day have it built from the Aleph staging environment in the development
@@ -61,10 +61,10 @@ file, a call the BorInfo X-Service.
   for the specification of sublibrary.
   This means that in the rare case that the user isn't in the flat file,
   permissions for ILL will most likely be incorrect, since in our Aleph
-  implementation ILL permissions are stored in the BOBST sublibrary but the 
+  implementation ILL permissions are stored in the BOBST sublibrary but the
   BorInfo X-Service forces us to use NYU50.
 
-  In most cases, this bug has minimal impact on users since the flat file is 
+  In most cases, this bug has minimal impact on users since the flat file is
   updated every 3 hours, but it does pose a problem for ILL testing.
 
   These are the joys of Aleph.
