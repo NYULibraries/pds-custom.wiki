@@ -2,7 +2,7 @@ Sessions are the core of PDS single sign-on.
 A session contains user attributes from the logged in user's identities.
 
 ## Session Duration
-A session lasts ??????
+A session lasts [an unknown period of time]
 
 ## Session XML
 A session's user attributes can be accessed via the PDS XML API via URLS of the form

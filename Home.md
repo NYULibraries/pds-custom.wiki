@@ -1,14 +1,6 @@
 The NYU Libraries community is made up of different users stored in different systems.
 These users can login with the NYULibraries Oauth2 provider and PDS authorizes those users to login to PDS-only applications when the user exists in Aleph.
 
-Additionally, we've integrated authentication and authorization for two other systems
-into our PDS implementation
-
-- EZproxy is a system that allows remote users to authenticate into IP based vendor systems.
-  We've [integrated EZproxy authentication and authorization into our PDS implementation](wiki/EZproxy-Integration)
-- EZBorrow is a service that allows our users to find and get holdings in other libraries.
-  We've [integrated EZBorrow authentication and authorization into our PDS implementation](wiki/EZBorrow-Integration)
-
 For a (NYU centric) PDS overview, check out [this other wiki](/NYULibraries/pds/wiki).
 
 We've provided some [slightly technical notes on our PDS architecture setup](wiki/Architecture) and some

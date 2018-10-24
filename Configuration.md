@@ -14,4 +14,4 @@ We've updated the Apache config for our needs, specifically logout, EZproxy and 
 The relevant files are in `[httpd](/NYULibraries/pds/tree/master/config/httpd)` directory.
 
 ## Shibboleth
-We no longer integrate PDS with Shibboleth directly, only though [NYULibraries Login](https://github.com/nyulibraries/login).
+We no longer integrate PDS with Shibboleth directly, only through [NYULibraries Login](https://github.com/nyulibraries/login).
