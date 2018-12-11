@@ -7,7 +7,7 @@ A session lasts [an unknown period of time]
 ## Session XML
 A session's user attributes can be accessed via the PDS XML API via URLS of the form
 
-    https://pds.library.nyu.edu?func=get-attribute&attribute=bor_info&pds_handle=PDS_HANDLE
+    https://pds.library.nyu.edu/pds?func=get-attribute&attribute=bor_info&pds_handle=PDS_HANDLE
 
 Sample session XML, served as `Content-Type:text/xml; charset=UTF-8`
 
